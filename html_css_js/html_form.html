@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            background-color: #f2c1f9;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        form{
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid black;
+            border-radius: 5px;
+            background-color: #e89cff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+            border: 1px solid #519dae;
+            border-radius: 4px;;
+        }
+        button {
+            background-color: #a70fb8;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #590761;
+        }
+    </style>
+</head>
+<body>
+    <form onsubmit="return validateForm()">
+        <div class="container">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="container">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="container">
+            <button type="submit">Register</button>
+        </div>
+
+    </form>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            if (name === "" || email === "") {
+                alert("All fields must be filled out");
+                return false;
+            }
+            if (!email.includes("@")) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+            if (name.length < 3) {
+                alert("Name must be at least 3 characters long");
+                return false;
+            }
+            if (!email.includes(".")) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+            if (email.indexOf("@") > email.lastIndexOf(".")) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+            if(email.indexOf(" ") !== -1) {
+                alert("Email cannot contain spaces");
+                return false;
+            }
+            if(name.match(/[^a-zA-Z\s]/)) {
+                alert("Name can only contain letters and spaces");
+                return false;
+            }
+            if(name.length > 50) {
+                alert("Name cannot exceed 50 characters");
+                return false;
+            }
+            if(email.length > 100) {
+                alert("Email cannot exceed 100 characters");
+                return false;
+            }
+            if(!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+            if(email.split("@").length !== 2) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+            if(email.split(".").length < 2) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+            if(email.indexOf("@") === 0 || email.indexOf(".") === 0) {
+                alert("Please enter a valid email address");
+                return false;
+            }
+            return true;  
+        }
+    </script>
+</body>
+</html>
